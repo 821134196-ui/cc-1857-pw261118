@@ -1,0 +1,35 @@
+{
+  "description": "End-of-playlist manifest switch with a stale completion receipt. v0 -> v1 swaps the two same-title entries (103, 104) at the end; v2 deletes the current id 103. Tracks are identified by stable id only.",
+  "v0": {
+    "version": 0,
+    "tracks": [
+      { "id": 101, "title": "Nocturne" },
+      { "id": 102, "title": "Prelude" },
+      { "id": 104, "title": "Aubade" },
+      { "id": 103, "title": "Aubade" }
+    ]
+  },
+  "v1": {
+    "version": 1,
+    "tracks": [
+      { "id": 101, "title": "Nocturne" },
+      { "id": 102, "title": "Prelude" },
+      { "id": 103, "title": "Aubade" },
+      { "id": 104, "title": "Aubade" }
+    ]
+  },
+  "v2": {
+    "version": 2,
+    "tracks": [
+      { "id": 101, "title": "Nocturne" },
+      { "id": 102, "title": "Prelude" },
+      { "id": 104, "title": "Aubade" }
+    ]
+  },
+  "replay": [
+    { "step": "play", "expect": "at 103" },
+    { "step": "switch", "manifest": "v2", "expect": "at 104" },
+    { "step": "receipt", "version": 1, "trackId": 103, "expect": "at 104" },
+    { "step": "receipt", "version": 2, "trackId": 104, "expect": "at 101" }
+  ]
+}
